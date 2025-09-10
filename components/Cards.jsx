@@ -34,11 +34,11 @@ export default function Cards(){
     }, [currentPage, searchName, statusFilter, speciesFilter])
 
     return(
-         <div className="container mx-auto px-4 py-8">
-        <h2 ref={charactersRef} className="text-6xl font-bold text-center mb-8 text-white">Characters</h2>
+         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+        <h2 ref={charactersRef} className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-center mb-6 sm:mb-8 text-white">Characters</h2>
         
-        <div className="mb-8 space-y-4">
-          <div className="flex flex-col md:flex-row gap-4">
+        <div className="mb-6 sm:mb-8 space-y-3 sm:space-y-4">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
             <input
               type="text"
               placeholder="Search by name..."
@@ -47,7 +47,7 @@ export default function Cards(){
                 setSearchName(e.target.value)
                 setCurrentPage(1)
               }}
-              className="flex-1 px-4 py-2 rounded bg-[#181a1b] text-white border border-gray-600 focus:border-[#ffa21a] focus:outline-none"
+              className="flex-1 px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base rounded bg-[#181a1b] text-white border border-gray-600 focus:border-[#ffa21a] focus:outline-none"
             />
             
             <select
@@ -56,7 +56,7 @@ export default function Cards(){
                 setStatusFilter(e.target.value)
                 setCurrentPage(1)
               }}
-              className="px-4 py-2 rounded bg-[#181a1b] text-white border border-gray-600 focus:border-[#ffa21a] focus:outline-none"
+              className="px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base rounded bg-[#181a1b] text-white border border-gray-600 focus:border-[#ffa21a] focus:outline-none min-w-0 sm:min-w-[120px]"
             >
               <option value="">All Status</option>
               <option value="alive">Alive</option>
@@ -70,7 +70,7 @@ export default function Cards(){
                 setSpeciesFilter(e.target.value)
                 setCurrentPage(1)
               }}
-              className="px-4 py-2 rounded bg-[#181a1b] text-white border border-gray-600 focus:border-[#ffa21a] focus:outline-none"
+              className="px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base rounded bg-[#181a1b] text-white border border-gray-600 focus:border-[#ffa21a] focus:outline-none min-w-0 sm:min-w-[140px]"
             >
               <option value="">All Species</option>
               <option value="human">Human</option>
@@ -81,53 +81,53 @@ export default function Cards(){
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
           {characters.length > 0 ? characters.map(character => (
-            <div key={character.id} className="rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow bg-[#181a1b] hover:scale-105 hover:transition-transform">
-              <img src={character.image} alt={character.name} className="w-full h-64 object-cover" />
+            <div key={character.id} className="rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 bg-[#181a1b] hover:scale-105">
+              <img src={character.image} alt={character.name} className="w-full h-48 sm:h-56 md:h-64 object-cover" />
               
-              <div className="p-4">
-                <h3 className="text-xl font-bold text-white mb-2 hover:text-[#ffa21a] cursor-pointer">{character.name}</h3>
+              <div className="p-3 sm:p-4">
+                <h3 className="text-lg sm:text-xl font-bold text-white mb-2 hover:text-[#ffa21a] cursor-pointer truncate">{character.name}</h3>
 
                 <div className="flex items-center mb-2">
                   <span className={`w-3 h-3 rounded-full mr-2 ${
                     character.status === 'Alive' ? 'bg-green-500' :
                     character.status === 'Dead' ? 'bg-red-500' : 'bg-gray-500'
                   }`}></span>
-                  <span className="text-gray-300">{character.status} - {character.species}</span>
+                  <span className="text-sm sm:text-base text-gray-300">{character.status} - {character.species}</span>
                 </div>
                 
-                <div className="text-sm text-gray-400 mb-1">
+                <div className="text-xs sm:text-sm text-gray-400 mb-1">
                   <strong>Last known location:</strong>
-                  <div className="text-gray-200 hover:text-[#ffa21a] cursor-pointer">{character.location.name}</div>
+                  <div className="text-gray-200 hover:text-[#ffa21a] cursor-pointer truncate" title={character.location.name}>{character.location.name}</div>
                 </div>
                 
-                <div className="text-sm text-gray-400">
+                <div className="text-xs sm:text-sm text-gray-400">
                   <strong>First seen in:</strong>
-                  <div className="text-gray-200 hover:text-[#ffa21a] cursor-pointer">{character.origin.name}</div>
+                  <div className="text-gray-200 hover:text-[#ffa21a] cursor-pointer truncate" title={character.origin.name}>{character.origin.name}</div>
                 </div>
               </div>
             </div>
           )) : (
-            <div className="col-span-full text-center text-white text-xl py-8">
+            <div className="col-span-full text-center text-white text-lg sm:text-xl py-6 sm:py-8">
               No characters found
             </div>
           )}
         </div>
         
-        <div className="flex justify-center items-center mt-8 gap-4">
+        <div className="flex flex-col sm:flex-row justify-center items-center mt-6 sm:mt-8 gap-3 sm:gap-4">
           <button 
             onClick={() => {
               setCurrentPage(prev => Math.max(prev - 1, 1))
               charactersRef.current?.scrollIntoView({ behavior: 'smooth' })
             }}
             disabled={currentPage === 1}
-            className="px-4 py-2 bg-[#ffa21a] text-black font-bold rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#ff8c00]"
+            className="px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base bg-[#ffa21a] text-black font-bold rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#ff8c00] transition-colors w-full sm:w-auto"
           >
             Previous
           </button>
           
-          <span className="text-white font-bold">
+          <span className="text-white font-bold text-sm sm:text-base order-first sm:order-none">
             Page {currentPage} of {totalPages}
           </span>
           
@@ -137,7 +137,7 @@ export default function Cards(){
               charactersRef.current?.scrollIntoView({ behavior: 'smooth' })
             }}
             disabled={currentPage === totalPages}
-            className="px-4 py-2 bg-[#ffa21a] text-black font-bold rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#ff8c00]"
+            className="px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base bg-[#ffa21a] text-black font-bold rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#ff8c00] transition-colors w-full sm:w-auto"
           >
             Next
           </button>

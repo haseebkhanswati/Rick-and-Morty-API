@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 
 export default function Cards(){
@@ -8,6 +8,7 @@ export default function Cards(){
     const [searchName, setSearchName] = useState('')
     const [statusFilter, setStatusFilter] = useState('')
     const [speciesFilter, setSpeciesFilter] = useState('')
+    const charactersRef = useRef(null)
     
     useEffect(() => {
       const fetchCharacters = async () => {
@@ -34,7 +35,7 @@ export default function Cards(){
 
     return(
          <div className="container mx-auto px-4 py-8">
-        <h2 className="text-6xl font-bold text-center mb-8 text-white">Characters</h2>
+        <h2 ref={charactersRef} className="text-6xl font-bold text-center mb-8 text-white">Characters</h2>
         
         <div className="mb-8 space-y-4">
           <div className="flex flex-col md:flex-row gap-4">
@@ -118,7 +119,7 @@ export default function Cards(){
           <button 
             onClick={() => {
               setCurrentPage(prev => Math.max(prev - 1, 1))
-              window.scrollTo({ top: 0, behavior: 'smooth' })
+              charactersRef.current?.scrollIntoView({ behavior: 'smooth' })
             }}
             disabled={currentPage === 1}
             className="px-4 py-2 bg-[#ffa21a] text-black font-bold rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#ff8c00]"
@@ -133,7 +134,7 @@ export default function Cards(){
           <button 
             onClick={() => {
               setCurrentPage(prev => Math.min(prev + 1, totalPages))
-              window.scrollTo({ top: 0, behavior: 'smooth' })
+              charactersRef.current?.scrollIntoView({ behavior: 'smooth' })
             }}
             disabled={currentPage === totalPages}
             className="px-4 py-2 bg-[#ffa21a] text-black font-bold rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#ff8c00]"

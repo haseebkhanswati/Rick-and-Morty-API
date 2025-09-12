@@ -85,7 +85,7 @@ const Cards = forwardRef(function Cards({ onCharacterClick }, ref) {
               <option value="mythological creature">Mythological Creature</option>
               <option value="disease">Disease</option>
               <option value="cronenberg">Cronenberg</option>
-              <option value="poopybutthole">Poopybutthol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          e</option>
+              <option value="poopybutthole">Poopybutthole</option>
               <option value="unknown">Unknown</option>
             </select>
 

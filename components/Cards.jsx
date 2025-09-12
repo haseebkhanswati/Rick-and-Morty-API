@@ -1,17 +1,33 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react'
 
-
-export default function Cards(){
+const Cards = forwardRef(function Cards({ onCharacterClick }, ref) {
     const [characters, setCharacters] = useState([])
     const [currentPage, setCurrentPage] = useState(1)
     const [totalPages, setTotalPages] = useState(1)
     const [searchName, setSearchName] = useState('')
     const [statusFilter, setStatusFilter] = useState('')
     const [speciesFilter, setSpeciesFilter] = useState('')
+    const [isLoading, setIsLoading] = useState(false)
     const charactersRef = useRef(null)
+    
+    useImperativeHandle(ref, () => ({
+      getState: () => ({
+        currentPage,
+        searchName,
+        statusFilter,
+        speciesFilter
+      }),
+      setState: (state) => {
+        setCurrentPage(state.currentPage || 1)
+        setSearchName(state.searchName || '')
+        setStatusFilter(state.statusFilter || '')
+        setSpeciesFilter(state.speciesFilter || '')
+      }
+    }))
     
     useEffect(() => {
       const fetchCharacters = async () => {
+        setIsLoading(true)
         try {
           const params = new URLSearchParams({
             page: currentPage,
@@ -27,6 +43,8 @@ export default function Cards(){
           console.error('Error fetching characters:', error)
           setCharacters([])
           setTotalPages(1)
+        } finally {
+          setIsLoading(false)
         }
       }
       
@@ -51,6 +69,27 @@ export default function Cards(){
             />
             
             <select
+              value={speciesFilter}
+              onChange={(e) => {
+                setSpeciesFilter(e.target.value)
+                setCurrentPage(1)
+              }}
+              className="px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base rounded bg-[#181a1b] text-white border border-gray-600 focus:border-[#ffa21a] focus:outline-none min-w-0 sm:min-w-[140px]"
+            >
+              <option value="">All Species</option>
+              <option value="human">Human</option>
+              <option value="alien">Alien</option>
+              <option value="robot">Robot</option>  
+              <option value="animal">Animal</option>
+              <option value="humanoid">Humanoid</option>
+              <option value="mythological creature">Mythological Creature</option>
+              <option value="disease">Disease</option>
+              <option value="cronenberg">Cronenberg</option>
+              <option value="poopybutthole">Poopybutthol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          e</option>
+              <option value="unknown">Unknown</option>
+            </select>
+
+            <select
               value={statusFilter}
               onChange={(e) => {
                 setStatusFilter(e.target.value)
@@ -64,27 +103,16 @@ export default function Cards(){
               <option value="unknown">Unknown</option>
             </select>
             
-            <select
-              value={speciesFilter}
-              onChange={(e) => {
-                setSpeciesFilter(e.target.value)
-                setCurrentPage(1)
-              }}
-              className="px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base rounded bg-[#181a1b] text-white border border-gray-600 focus:border-[#ffa21a] focus:outline-none min-w-0 sm:min-w-[140px]"
-            >
-              <option value="">All Species</option>
-              <option value="human">Human</option>
-              <option value="alien">Alien</option>
-              <option value="robot">Robot</option>
-              <option value="mythological creature">Mythological Creature</option>
-              <option value="animal">Animal</option>
-            </select>
           </div>
         </div>
-
+        
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
           {characters.length > 0 ? characters.map(character => (
-            <div key={character.id} className="rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 bg-[#181a1b] hover:scale-105">
+            <div 
+              key={character.id} 
+              className="rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 bg-[#181a1b] hover:scale-105 cursor-pointer"
+              onClick={() => onCharacterClick(character.id, character.name)}
+            >
               <img src={character.image} alt={character.name} className="w-full h-48 sm:h-56 md:h-64 object-cover" />
               
               <div className="p-3 sm:p-4">
@@ -119,8 +147,12 @@ export default function Cards(){
         <div className="flex flex-col sm:flex-row justify-center items-center mt-6 sm:mt-8 gap-3 sm:gap-4">
           <button 
             onClick={() => {
-              setCurrentPage(prev => Math.max(prev - 1, 1))
-              charactersRef.current?.scrollIntoView({ behavior: 'smooth' })
+              if (currentPage > 1) {
+                setCurrentPage(currentPage - 1)
+                setTimeout(() => {
+                  charactersRef.current?.scrollIntoView({ behavior: 'smooth' })
+                }, 100)
+              }
             }}
             disabled={currentPage === 1}
             className="px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base bg-[#ffa21a] text-black font-bold rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#ff8c00] transition-colors w-full sm:w-auto"
@@ -134,8 +166,12 @@ export default function Cards(){
           
           <button 
             onClick={() => {
-              setCurrentPage(prev => Math.min(prev + 1, totalPages))
-              charactersRef.current?.scrollIntoView({ behavior: 'smooth' })
+              if (currentPage < totalPages) {
+                setCurrentPage(currentPage + 1)
+                setTimeout(() => {
+                  charactersRef.current?.scrollIntoView({ behavior: 'smooth' })
+                }, 100)
+              }
             }}
             disabled={currentPage === totalPages}
             className="px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base bg-[#ffa21a] text-black font-bold rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#ff8c00] transition-colors w-full sm:w-auto"
@@ -146,4 +182,6 @@ export default function Cards(){
       </div>
     );
 
-}
+})
+
+export default Cards
